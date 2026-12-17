@@ -317,9 +317,17 @@ agy-benchmark/
 
 ---
 
-## License
+## Security
 
-Apache 2.0 — see [LICENSE](LICENSE).
+- **No hardcoded API keys.** `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` are read from environment variables; Claude credentials come from the Hermes auth store (`hermes auth`). Nothing is committed to source.
+- **Hash-pinned dependencies.** `requirements.lock` carries SHA-256 + SHA-512 hashes for every wheel/sdist (generated with `pip-compile --generate-hashes`). CI installs with `pip install --require-hashes -r requirements.lock`, rejecting any package that doesn't match the recorded hash.
+- **Signed commits.** Commits are SSH-signed (ed25519, `git config gpg.format=ssh`, `commit.gpgsign=true`). This was the first signed commit in repo history.
+- See [`SECURITY.md`](SECURITY.md) for the disclosure policy and the full list of environment variables.
+
+---
+
+
+## License
 
 **This is a personal research project. It is not production software, has not been hardened for production use, and is not supported. By using this software you expressly assume all responsibility and risk, including misconfigurations, unexpected results, and any outcomes arising from running local AI models or agentic workflows. The author (Sai Kesavamatham) accepts no liability of any kind to the fullest extent permitted by applicable law.**
 
